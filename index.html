@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7e9">
+
+  <title>CATástrofe | Comunicado oficial</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #fff7e9;
+      --white: #fffdf9;
+      --orange: #e58b43;
+      --orange-dark: #c76d2d;
+      --yellow: #ffe6a5;
+      --pink: #f9ded8;
+      --brown: #704b37;
+      --dark: #38291f;
+      --muted: #8d7868;
+      --shadow: 0 12px 35px rgba(93, 62, 38, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Nunito', sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fredoka', sans-serif;
+      line-height: 1.2;
+    }
+
+    .container {
+      width: min(100% - 40px, 850px);
+      margin: 0 auto;
+    }
+
+    /* Decoración */
+
+    .paw {
+      position: absolute;
+      font-size: 35px;
+      opacity: .13;
+      pointer-events: none;
+      transform: rotate(-20deg);
+    }
+
+    .paw-one {
+      top: 90px;
+      left: 5%;
+    }
+
+    .paw-two {
+      top: 240px;
+      right: 7%;
+      transform: rotate(25deg);
+    }
+
+    .paw-three {
+      bottom: 40px;
+      left: 8%;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 17px;
+      border-radius: 30px;
+      background: var(--yellow);
+      color: var(--brown);
+      font-size: .75rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Cabecera */
+
+    header {
+      position: relative;
+      padding: 85px 20px 75px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero {
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .hero h1 {
+      margin-top: 25px;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--orange-dark);
+    }
+
+    .hero-subtitle {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .hero-description {
+      max-width: 550px;
+      margin: 25px auto 0;
+      font-size: 1.1rem;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100px;
+      margin: 35px auto 0;
+    }
+
+    /* Espacios para imágenes */
+
+    .image-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      padding: 20px;
+      border: 2px dashed #dfb78c;
+      border-radius: 22px;
+      background: rgba(255,255,255,.4);
+      color: #a68b70;
+      text-align: center;
+      font-size: .9rem;
+      font-weight: 800;
+    }
+
+    .image-placeholder small {
+      display: block;
+      font-weight: 600;
+    }
+
+    .image-placeholder img {
+      width: 100%;
+      height: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    /* Contenido */
+
+    main {
+      padding-bottom: 50px;
+    }
+
+    .section {
+      padding: 65px 0;
+    }
+
+    .section-card {
+      padding: clamp(25px, 6vw, 48px);
+      border-radius: 28px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      background: var(--yellow);
+      color: var(--brown);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+    }
+
+    .section h2 {
+      margin-bottom: 22px;
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+    }
+
+    .section p {
+      margin-bottom: 15px;
+      font-size: 1.04rem;
+    }
+
+    .highlight {
+      color: var(--orange-dark);
+      font-weight: 900;
+    }
+
+    /* Mensaje destacado */
+
+    .catastrophe {
+      margin: 28px 0;
+      padding: 25px 15px;
+      border-radius: 20px;
+      background: var(--yellow);
+      text-align: center;
+      transform: rotate(-1deg);
+    }
+
+    .catastrophe h3 {
+      color: var(--orange-dark);
+      font-size: clamp(1.8rem, 6vw, 3rem);
+    }
+
+    .catastrophe p {
+      margin: 0;
+      font-weight: 900;
+    }
+
+    /* Sección del regalo */
+
+    .gift-card {
+      background: #fffaf1;
+    }
+
+    .gift-title {
+      color: var(--orange-dark);
+      text-align: center;
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+    }
+
+    .gift-description {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .gift-image {
+      margin-top: 30px;
+      display: flex;
+      border: 5px solid var(--orange-dark);
+      border-radius: 10px;
+    }
+
+    .gift-image img{
+      width: 50%;
+      border-radius: 10px;
+    }
+
+    .gift-note {
+      margin-top: 25px;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--pink);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* Retraso */
+
+    .delay-card {
+      background: #fff1d8;
+    }
+
+    .quote {
+      margin: 25px 0;
+      padding: 20px;
+      border-left: 5px solid var(--orange);
+      border-radius: 0 15px 15px 0;
+      background: rgba(255,255,255,.6);
+      font-style: italic;
+    }
+
+    /* Disculpas */
+
+    .apology-card {
+      background: #f5e8e9;
+    }
+
+    .apology-card h2 {
+      color: #a95f5c;
+    }
+
+    /* Despedida */
+
+    footer {
+      padding: 75px 20px 65px;
+      background: var(--orange);
+      color: white;
+      text-align: center;
+    }
+
+    footer h2 {
+      margin: 20px 0;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+    }
+
+    footer p {
+      font-size: 1.05rem;
+    }
+
+    .signature {
+      margin-top: 35px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      transform: rotate(-3deg);
+    }
+
+    .footer-small {
+      margin-top: 45px;
+      font-size: .75rem;
+      opacity: .8;
+    }
+
+    /* Animaciones */
+
+    .fade-in {
+      animation: appear .9s ease both;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 65px 15px 45px;
+      }
+
+      .section {
+        padding: 25px 0;
+      }
+
+      .section-card {
+        border-radius: 20px;
+      }
+
+      .section p {
+        font-size: 1rem;
+      }
+
+      .image-placeholder {
+        min-height: 140px;
+      }
+
+      footer {
+        padding: 60px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <span class="paw paw-one">🐾</span>
+  <span class="paw paw-two">🐾</span>
+  <span class="paw paw-three">🐾</span>
+
+  <!-- CABECERA -->
+
+  <header>
+    <div class="hero fade-in">
+
+      <span class="eyebrow">Comunicado oficial · Nº 001</span>
+
+      <h1>
+        ¡MIAU!<br>
+        Tenemos un problema...
+        <span>Soy CATástrofe 🐱</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Gato profesional · Mensajero accidental · Experto en liarla
+      </p>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <div class="container">
+
+      <!-- SECCIÓN 1: LA NOTICIA -->
+
+      <section class="section">
+        <div class="section-card">
+
+          <span class="section-number">01</span>
+
+          <h2>Una noticia poco agradable...</h2>
+
+          <p>¡Hola, Paula!</p>
+
+          <p>
+            Antes de nada, no te asustes. Bueno... quizá un poquito.
+          </p>
+
+          <p>
+            Tengo una noticia que comunicarte y, aunque me encantaría
+            echarle la culpa a Airam, esta vez no puedo escaparme.
+          </p>
+
+          <p>
+            Resulta que hay un regalo preparado especialmente para ti,
+            pero ha ocurrido una pequeña...
+          </p>
+
+          <div class="catastrophe">
+            <h3>¡CATástrofe!</h3>
+            <p>EL REGALO NO HA LLEGADO A TIEMPO 😿</p>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- SECCIÓN 2: EL REGALO -->
+
+      <section class="section gift-section">
+        <div class="section-card gift-card">
+
+          <span class="section-number">02</span>
+
+          <h2>Pero... ¿qué regalo?</h2>
+
+          <p>
+            ¡No te preocupes! No se trata de una caja vacía ni de una
+            colección de pelos que he ido dejando por casa.
+          </p>
+
+          <p>
+            Lo que viene de camino es algo mucho más interesante:
+          </p>
+
+          <h3 class="gift-title">
+            ¡LIENZOS PARA PINTAR GATITOS!
+          </h3>
+
+
+          <div class="gift-image">
+            <img
+                src="imagenes/catastrofe_1.avif"
+                alt="CATástrofe"
+            >
+            <img
+                src="imagenes/catastrofe_2.avif"
+                alt="CATástrofe"
+            >
+          </div>
+
+          <div class="gift-description">
+
+            <p>
+              ¡Exactamente! Ha llegado el momento de sacar al artista
+              que llevas dentro y demostrar tus habilidades con los pinceles.
+            </p>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- SECCIÓN 3: EL RETRASO -->
+
+      <section class="section">
+        <div class="section-card delay-card">
+
+          <span class="section-number">03</span>
+
+          <h2>¿Y dónde está mi regalo?</h2>
+
+          <p>
+            Esa es la pregunta del millón...
+          </p>
+
+          <p>
+            El regalo está en camino, pero ha decidido tomarse unas
+            pequeñas vacaciones antes de llegar a tus manos.
+          </p>
+
+          <p>
+            Al parecer, el transporte no ha entendido que esto era
+            una misión de máxima prioridad felina.
+          </p>
+
+        </div>
+      </section>
+
+
+      <!-- SECCIÓN 4: DISCULPAS -->
+
+      <section class="section">
+        <div class="section-card apology-card">
+
+          <span class="section-number">04</span>
+
+          <h2>Mis más sinceras disculpas ❤️</h2>
+
+          <p>
+            Siento mucho que el regalo no haya llegado cuando debía.
+          </p>
+
+          <p>
+            Créeme, me habría encantado estar ahí para verte abrirlo
+            y escuchar ese maravilloso sonido de sorpresa.
+          </p>
+
+          <p>
+            Te prometo que la espera merecerá la pena. Y, mientras tanto,
+            puedes ir practicando tu firma de artista.
+          </p>
+
+          <p>
+            Gracias por tu paciencia y por perdonar este pequeño
+            desastre logístico.
+          </p>
+
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- DESPEDIDA -->
+
+  <footer>
+
+    <div class="container">
+
+      <span style="font-size: 3rem;">🐾</span>
+
+      <h2>¡Nos vemos pronto!</h2>
+
+      <p>
+        Esto es todo por ahora. Tengo que ir a supervisar otras
+        operaciones importantes, como comprobar que el sofá sigue
+        en su sitio y que el cuenco de comida no está vacío.
+      </p>
+
+      <div class="signature">
+        CATástrofe
+      </div>
+
+      <p style="margin-top: 15px;">
+        Con mucho cariño y algún que otro arañazo.
+      </p>
+
+      <p class="footer-small">
+        Departamento de Incidencias Felinas<br>
+        Todos los derechos reservados a los gatos.
+      </p>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
